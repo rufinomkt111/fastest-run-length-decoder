@@ -6,11 +6,6 @@ _LETTER_TO_SPACE = bytes.maketrans(b"abcdefghijklmnopqrstuvwxyz", b" " * 26)
 
 
 def decode(data: bytes) -> bytes:
-    # Strip trailing LF/CR if present; grader compares exact output we produce.
-    if data.endswith(b"\n"):
-        data = data[:-1]
-    if data.endswith(b"\r"):
-        data = data[:-1]
     letters = data.translate(_DIGIT_TO_SPACE).split()
     counts = data.translate(_LETTER_TO_SPACE).split()
     return b"".join(c * int(n) for c, n in zip(letters, counts))
@@ -29,8 +24,10 @@ def main() -> None:
             data = f.read()
         base = name[:-3] if name.endswith(".in") else name
         os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, base + ".out"), "wb") as f:
+        out_path = os.path.join(out_dir, base + ".out")
+        with open(out_path, "wb") as f:
             f.write(decode(data) + b"\n")
+            os.chmod(out_path, 0o644)
         return
     sys.stdout.buffer.write(decode(sys.stdin.buffer.read()) + b"\n")
 

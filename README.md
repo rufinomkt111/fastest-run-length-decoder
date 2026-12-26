@@ -1,9 +1,10 @@
 # Fastest Run-Length Decoder in Python 3.13
 
-[![make.fun](https://make.fun/badges/competition/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8.svg)](https://make.fun/c/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8)
-[![score](https://make.fun/badges/score/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8/rufinomkt111/fastest-run-length-decoder.svg)](https://make.fun/c/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8)
+[![make.fun · u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8](https://make.fun/badge/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8.svg)](https://make.fun/bounty/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8)
+[![rank](https://make.fun/badge/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8/rufinomkt111/fastest-run-length-decoder/rank.svg)](https://make.fun/bounty/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8/leaderboard)
+[![reward](https://make.fun/badge/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8/rufinomkt111/fastest-run-length-decoder/reward.svg)](https://make.fun/bounty/u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8)
 
-Entry for the make.fun bounty **Fastest Run-Length Decoder in Python 3.13** (`u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8`).
+Entry for the make.fun bounty **Fastest Run-Length Decoder in Python 3.13** (`u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8`). It decodes one run-length encoded line of `<letter a-z><positive decimal count>` pairs into the exact decoded lowercase ASCII string followed by a single newline, aiming for the lowest CPU time on valid inputs.
 
 ## What it does
 
@@ -38,6 +39,7 @@ Output is the decoded bytes followed by exactly one LF (`\n`).
 - Reads the whole input as bytes.
 - Uses two `bytes.translate` tables to split letters and counts in C (`split()`), then builds the result with `b"".join(c * int(n) for c, n in zip(letters, counts))`.
 - No regex, no per-character Python loop over the decoded output.
+- Sets the output file mode to `0644` before closing so the grader can read it.
 
 ## Run / test locally
 
@@ -56,7 +58,7 @@ Grade against the official public examples:
 
 ```bash
 cd /path/to/kit
-node cli/makefun.mjs grade-local --kit . --bot /path/to/this/repo --driver process --worktree
+node cli/makefun.mjs grade-local --kit . --bot /path/to/this/repo --driver process
 ```
 
 ## License
